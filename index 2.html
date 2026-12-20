@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Самой лучшей маме</title>
+<meta name="claude:search" content="Романтичный подарочный сайт для мамы от сына. Сначала нужно ответить на два вопроса, потом открывается страница с фотографией, поздравлением, словами любви и благодарности. Нежные розовые, белые и золотистые цвета, плавающие сердечки. Похоже на открытку или цифровое письмо.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;700&family=Marck+Script&display=swap">
+<style>
+/* Layout: a love letter in two acts. A small gate card with two questions, then one long soft page: portrait arch, letter on paper, a list of reasons, thanks, finale. */
+:root {
+  --blush: #fff6f8;
+  --petal: #ffe6ee;
+  --rose: #e5628c;
+  --rose-deep: #b23a63;
+  --gold: #c39a3e;
+  --gold-soft: #ead6a0;
+  --ink: #4b2832;
+  --ink-soft: #7d5964;
+  --paper: #ffffff;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Marck Script", "Brush Script MT", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--blush);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+
+/* ---------- floating hearts ---------- */
+#hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.fh {
+  position: absolute; bottom: -40px; width: var(--s, 20px); height: var(--s, 20px);
+  color: var(--c, var(--rose)); opacity: 0;
+  animation: floatUp var(--d, 9s) linear forwards;
+}
+.fh svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+@keyframes floatUp {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--o, .5); }
+  50% { transform: translate3d(var(--x, 20px), -55vh, 0) rotate(12deg); }
+  90% { opacity: var(--o, .5); }
+  100% { transform: translate3d(calc(var(--x, 20px) * -1), -112vh, 0) rotate(-10deg); opacity: 0; }
+}
+.burst {
+  position: absolute; left: 50%; top: 50%; width: var(--s, 22px); height: var(--s, 22px);
+  color: var(--c, var(--rose)); margin: calc(var(--s, 22px) / -2) 0 0 calc(var(--s, 22px) / -2);
+  animation: burst 1.6s cubic-bezier(.15,.7,.3,1) forwards;
+}
+.burst svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(.3); opacity: 1; }
+  100% { transform: translate(var(--bx), var(--by)) scale(1.1) rotate(var(--br, 0deg)); opacity: 0; }
+}
+
+/* ---------- gate ---------- */
+#gate {
+  position: fixed; inset: 0; z-index: 50; overflow-y: auto;
+  display: grid; place-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(16px, env(safe-area-inset-left, 0px));
+  background:
+    radial-gradient(60% 45% at 15% 10%, #ffd3e0 0%, transparent 70%),
+    radial-gradient(55% 40% at 90% 90%, #fbe7b8 0%, transparent 70%),
+    linear-gradient(180deg, #fff2f6, #ffe2ec);
+  transition: opacity .9s ease, transform .9s ease;
+}
+#gate.leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.card {
+  position: relative; z-index: 2; width: min(100%, 440px);
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-soft); border-radius: 32px;
+  padding: 34px 26px 30px;
+  box-shadow: 0 24px 60px -20px rgba(178, 58, 99, .35);
+  animation: cardIn .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+.card-heart { width: 44px; height: 44px; margin: 0 auto 14px; color: var(--rose); display: block; animation: beat 1.8s ease-in-out infinite; }
+.card-heart svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.09); } }
+.card h1 { font-family: var(--font-display); font-weight: 600; font-size: 1.95rem; line-height: 1.15; text-align: center; color: var(--rose-deep); }
+.dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 16px 0 6px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-soft); transition: background .4s, transform .4s; }
+.dots i.on { background: var(--rose); transform: scale(1.25); }
+.steps { display: grid; margin-top: 10px; }
+.step {
+  grid-area: 1 / 1; display: flex; flex-direction: column; gap: 14px;
+  transition: opacity .55s ease, transform .55s ease, visibility .55s;
+}
+.step.off { opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(36px); }
+.step.past { transform: translateX(-36px); }
+.q { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.55rem; line-height: 1.25; text-align: center; color: var(--ink); margin-top: 6px; }
+.field {
+  width: 100%; min-height: 54px; padding: 12px 18px; font-size: 16px; text-align: center;
+  background: #fff; color: var(--ink);
+  border: 1.5px solid var(--gold-soft); border-radius: 18px;
+  transition: border-color .25s, box-shadow .25s;
+}
+.field::placeholder { color: #c4a9b1; }
+.field:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 4px rgba(229, 98, 140, .18); }
+.field.bad { border-color: var(--rose-deep); animation: shake .45s; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.msg {
+  min-height: 1.6em; text-align: center; font-weight: 700; color: var(--rose-deep);
+  opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s;
+}
+.msg.show { opacity: 1; transform: none; }
+.btn {
+  appearance: none; border: 0; cursor: pointer; min-height: 54px; padding: 12px 28px;
+  border-radius: 999px; color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: .01em;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  box-shadow: 0 12px 24px -10px rgba(178, 58, 99, .7), inset 0 0 0 1px rgba(255, 255, 255, .25);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+.back {
+  appearance: none; background: none; border: 0; cursor: pointer; align-self: center;
+  color: var(--ink-soft); font-size: .92rem; padding: 6px 10px; text-decoration: underline; text-decoration-color: var(--gold-soft); text-underline-offset: 4px;
+}
+
+/* ---------- site ---------- */
+.wrap {
+  width: 100%; max-width: 720px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { position: relative; z-index: 2; }
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.6rem);
+  padding-bottom: 3.5rem;
+  background:
+    radial-gradient(70% 38% at 50% 28%, #ffd9e5 0%, transparent 75%),
+    radial-gradient(50% 30% at 100% 0%, #fbeabf 0%, transparent 70%),
+    var(--blush);
+  text-align: center;
+}
+.hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.kicker { font-family: var(--font-script); font-size: 1.5rem; color: var(--gold); line-height: 1; }
+.hero h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 10.5vw, 4.3rem); line-height: 1.05; color: var(--rose-deep); }
+.portrait-wrap { position: relative; margin: .6rem 0 .4rem; }
+.portrait-wrap::before {
+  content: ""; position: absolute; inset: -14px; border: 1.5px solid var(--gold);
+  border-radius: 999px 999px 40px 40px; opacity: .8;
+}
+.portrait {
+  position: relative; width: min(74vw, 310px); aspect-ratio: 4 / 5; max-width: 100%;
+  border-radius: 999px 999px 30px 30px; overflow: hidden; background: var(--petal);
+  border: 6px solid #fff; box-shadow: 0 28px 50px -22px rgba(178, 58, 99, .55);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; display: block; }
+.portrait.empty img { display: none; }
+.portrait .ph { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; color: var(--rose-deep); font-family: var(--font-display); font-style: italic; font-size: 1.25rem; }
+.portrait.empty .ph { display: flex; }
+.ph svg { width: 56px; height: 56px; fill: var(--rose); }
+.tag { position: absolute; z-index: 3; width: 34px; height: 34px; color: var(--rose); filter: drop-shadow(0 6px 8px rgba(178, 58, 99, .3)); }
+.tag svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.tag.a { right: -18px; top: 22%; animation: bob 4s ease-in-out infinite; }
+.tag.b { left: -20px; bottom: 18%; width: 26px; height: 26px; color: var(--gold); animation: bob 5s ease-in-out -2s infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(8deg); } }
+.lead { max-width: 28rem; color: var(--ink-soft); }
+.hint { margin-top: .4rem; color: var(--gold); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; animation: nudge 2.2s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+#site.open .hero .wrap > * { animation: rise 1s cubic-bezier(.2,.8,.2,1) both; }
+#site.open .hero .wrap > *:nth-child(2) { animation-delay: .12s; }
+#site.open .hero .wrap > *:nth-child(3) { animation-delay: .28s; }
+#site.open .hero .wrap > *:nth-child(4) { animation-delay: .44s; }
+#site.open .hero .wrap > *:nth-child(5) { animation-delay: .56s; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+section { padding-block: 3.2rem; }
+.eyebrow { font-family: var(--font-script); color: var(--gold); font-size: 1.45rem; text-align: center; line-height: 1; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 7.5vw, 2.9rem); line-height: 1.1; color: var(--rose-deep); text-align: center; margin-top: .5rem; }
+.rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 1.1rem auto 2rem; color: var(--gold); }
+.rule::before, .rule::after { content: ""; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.rule::after { transform: scaleX(-1); }
+.rule svg { width: 16px; height: 16px; fill: currentColor; }
+
+.letter {
+  position: relative; background: var(--paper); border: 1px solid var(--gold-soft); border-radius: 6px 6px 28px 6px;
+  padding: 2rem 1.5rem 1.8rem; box-shadow: 0 30px 60px -34px rgba(178, 58, 99, .5), 0 0 0 7px rgba(255,255,255,.6);
+}
+.letter::after { content: ""; position: absolute; inset: 10px; border: 1px dashed var(--gold-soft); border-radius: 3px 3px 22px 3px; pointer-events: none; opacity: .7; }
+.letter .hello { font-family: var(--font-script); font-size: 1.9rem; color: var(--rose-deep); line-height: 1.2; margin-bottom: .9rem; }
+.letter p + p { margin-top: 1rem; }
+.letter .sign { font-family: var(--font-script); font-size: 1.8rem; color: var(--rose-deep); text-align: right; margin-top: 1.4rem; line-height: 1.2; }
+
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+.reasons li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 1.15rem 0; border-top: 1px solid var(--gold-soft); }
+.reasons li:last-child { border-bottom: 1px solid var(--gold-soft); }
+.reasons svg { width: 24px; height: 24px; fill: var(--rose); margin-top: 4px; transition: transform .35s; }
+.reasons li:hover svg { transform: scale(1.25) rotate(-8deg); }
+.reasons h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.reasons p { color: var(--ink-soft); font-size: .98rem; margin-top: .2rem; }
+
+.thanks { background: linear-gradient(180deg, var(--blush), var(--petal) 55%, var(--blush)); }
+.thanks .big { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.45rem, 5.6vw, 1.9rem); line-height: 1.4; text-align: center; color: var(--ink); text-wrap: pretty; }
+.thanks .big + .big { margin-top: 1.3rem; }
+.thanks em { color: var(--rose-deep); font-style: italic; }
+
+.finale { text-align: center; padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+.finale .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.heart-btn {
+  position: relative; appearance: none; border: 0; background: none; cursor: pointer; width: 112px; height: 112px; color: var(--rose);
+  filter: drop-shadow(0 14px 18px rgba(178, 58, 99, .35)); animation: beat 1.8s ease-in-out infinite;
+}
+.heart-btn svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.heart-btn:active { transform: scale(.92); }
+.finale h2 { font-size: clamp(2rem, 8.4vw, 3.3rem); line-height: 1.15; margin-top: 0; }
+.tap { color: var(--ink-soft); font-size: .92rem; }
+.from { font-family: var(--font-script); font-size: 1.6rem; color: var(--gold); margin-top: .8rem; }
+
+@media (min-width: 640px) {
+  .reasons { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+  .reasons li:nth-last-child(2) { border-bottom: 1px solid var(--gold-soft); }
+  .letter { padding: 2.6rem 2.6rem 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+</svg>
+
+<div id="hearts" aria-hidden="true"></div>
+
+<div id="gate">
+  <div class="card" role="group" aria-label="Вход">
+    <span class="card-heart" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+    <h1>Прежде чем войти, ответь на два вопроса ❤️</h1>
+    <div class="dots" aria-live="polite"><i id="d1" class="on"></i><i id="d2"></i><span id="dtext">Вопрос 1 из 2</span></div>
+
+    <div class="steps">
+      <form id="f1" class="step" autocomplete="off" novalidate>
+        <p class="q">Когда ты родилась?</p>
+        <input class="field" id="a1" name="a1" type="text" inputmode="text" placeholder="ДД.ММ.ГГГГ" aria-label="Дата рождения" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="msg" id="m1" role="alert"></p>
+        <button class="btn" type="submit">Продолжить</button>
+      </form>
+
+      <form id="f2" class="step off" autocomplete="off" novalidate>
+        <p class="q">Кто носит очки в доме?</p>
+        <input class="field" id="a2" name="a2" type="text" placeholder="Напиши имя" aria-label="Ответ" autocomplete="off" autocapitalize="off" spellcheck="false" tabindex="-1">
+        <p class="msg" id="m2" role="alert"></p>
+        <button class="btn" type="submit" tabindex="-1">Открыть сюрприз</button>
+        <button class="back" type="button" id="back" tabindex="-1">Назад</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="site" hidden>
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">с любовью, от сына</p>
+        <h1>Самой лучшей маме ❤️</h1>
+        <div class="portrait-wrap">
+          <span class="tag a" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+          <span class="tag b" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+          <div class="portrait" id="portrait">
+            <img id="photo" src="mama.jpg" alt="Мама">
+            <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg><span>Здесь будет мамино фото</span></div>
+          </div>
+        </div>
+        <p class="lead">Этот сайт — маленький подарок для самого дорогого мне человека.</p>
+        <a class="hint" href="#letter" style="text-decoration:none">листай вниз</a>
+      </div>
+    </header>
+
+    <section id="letter">
+      <div class="wrap">
+        <p class="eyebrow">от всего сердца</p>
+        <h2>Тебе, мамочка</h2>
+        <div class="rule" aria-hidden="true"><svg><use href="#heart"/></svg></div>
+        <article class="letter">
+          <p class="hello">Мамочка, родная моя!</p>
+          <p>Я хочу поздравить тебя и сказать то, что не всегда говорю вслух. Ты самый близкий и самый родной мой человек. С самого детства рядом со мной твои тёплые руки, твой голос и твоя вера в меня.</p>
+          <p>Что бы ни случалось, я знаю: у меня есть место, куда можно вернуться, и человек, который всегда ждёт и всегда поймёт. Это самое дорогое, что у меня есть.</p>
+          <p>Ты отдала мне столько времени, сил, терпения и любви. Многое я начинаю понимать только сейчас, когда становлюсь старше, и от этого хочется сказать тебе спасибо ещё громче.</p>
+          <p>Пусть в твоей жизни будет много света, здоровья, спокойных вечеров и поводов улыбаться. Ты заслуживаешь самого лучшего, потому что сама самая лучшая.</p>
+          <p class="sign">Твой сын</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="wrap">
+        <p class="eyebrow">шесть из тысячи причин</p>
+        <h2>За что я тебя люблю</h2>
+        <div class="rule" aria-hidden="true"><svg><use href="#heart"/></svg></div>
+        <ul class="reasons">
+          <li><svg aria-hidden="true"><use href="#heart"/></svg><div><h3>За твою доброту</h3><p>Ты умеешь отдавать тепло, ничего не требуя взамен.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#heart"/></svg><div><h3>За твоё терпение</h3><p>Ты прощала, ждала и верила, даже когда я этого не заслуживал.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#heart"/></svg><div><h3>За твои объятия</h3><p>В них любая беда становится меньше.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#heart"/></svg><div><h3>За веру в меня</h3><p>Ты всегда видела во мне больше, чем я сам.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#heart"/></svg><div><h3>За твою улыбку</h3><p>Она согревает наш дом лучше любого света.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#heart"/></svg><div><h3>За то, что ты есть</h3><p>Просто за то, что ты моя мама.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="thanks" id="thanks">
+      <div class="wrap">
+        <p class="eyebrow">с благодарностью</p>
+        <h2>Спасибо, мама</h2>
+        <div class="rule" aria-hidden="true"><svg><use href="#heart"/></svg></div>
+        <p class="big">Спасибо тебе за заботу, которая всегда рядом, даже когда я не прошу о ней.</p>
+        <p class="big">Спасибо за поддержку в трудные дни и за радость в хорошие.</p>
+        <p class="big">Спасибо за бессонные ночи, за тихие советы и за то, что ты научила меня главному: <em>любить и быть добрым.</em></p>
+      </div>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="wrap">
+        <button class="heart-btn" id="loveBtn" type="button" aria-label="Отправить сердечки"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+        <h2>Мамочка, я тебя очень сильно люблю! ❤️</h2>
+        <p class="tap">Нажми на сердечко</p>
+        <p class="from">твой сын</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var layer = document.getElementById("hearts");
+  var gate = document.getElementById("gate");
+  var site = document.getElementById("site");
+  var colors = ["#e5628c", "#f19ab6", "#c39a3e", "#ffb3c8", "#e0b85a"];
+  document.body.classList.add("locked");
+
+  function heartSvg() {
+    var s = document.createElementNS(NS, "svg");
+    var u = document.createElementNS(NS, "use");
+    u.setAttribute("href", "#heart");
+    s.appendChild(u);
+    return s;
+  }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function floatHeart() {
+    if (reduce || document.hidden || layer.childElementCount > 16) return;
+    var h = document.createElement("span");
+    h.className = "fh";
+    h.style.left = rand(2, 96) + "%";
+    h.style.setProperty("--s", rand(12, 30) + "px");
+    h.style.setProperty("--d", rand(8, 13) + "s");
+    h.style.setProperty("--x", rand(-40, 40) + "px");
+    h.style.setProperty("--o", rand(0.25, 0.6).toFixed(2));
+    h.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+    h.appendChild(heartSvg());
+    layer.appendChild(h);
+    h.addEventListener("animationend", function () { h.remove(); });
+  }
+  setInterval(floatHeart, 900);
+  for (var i = 0; i < 6; i++) setTimeout(floatHeart, i * 250);
+
+  function burst(count) {
+    if (reduce) return;
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden";
+    for (var i = 0; i < count; i++) {
+      var h = document.createElement("span");
+      h.className = "burst";
+      var ang = Math.random() * Math.PI * 2, dist = rand(90, Math.min(window.innerWidth, 520) * 0.7);
+      h.style.setProperty("--bx", Math.cos(ang) * dist + "px");
+      h.style.setProperty("--by", Math.sin(ang) * dist - 60 + "px");
+      h.style.setProperty("--br", rand(-40, 40) + "deg");
+      h.style.setProperty("--s", rand(14, 34) + "px");
+      h.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+      h.appendChild(heartSvg());
+      box.appendChild(h);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 1900);
+  }
+
+  /* ---------- answers ---------- */
+  function okDate(raw) {
+    var s = String(raw).toLowerCase().trim();
+    var digits = s.replace(/\D/g, "");
+    if (digits === "26011990" || digits === "2611990") return true;
+    return /^26\s*январ\S*\s*1990/.test(s);
+  }
+  var NAMES = ["тимош", "тенирберген", "тенгирберген", "timosh"];
+  function okName(raw) {
+    var s = String(raw).toLowerCase().replace(/[^a-zа-яёәіңғүұқөһ]/g, "");
+    s = s.replace(/ё/g, "е").replace(/[әэа]/g, "е").replace(/ң/g, "н").replace(/і/g, "и")
+         .replace(/[үұ]/g, "у").replace(/ғ/g, "г").replace(/қ/g, "к").replace(/ө/g, "о");
+    return NAMES.indexOf(s) !== -1;
+  }
+
+  /* ---------- steps ---------- */
+  var f1 = document.getElementById("f1"), f2 = document.getElementById("f2");
+  var a1 = document.getElementById("a1"), a2 = document.getElementById("a2");
+  var m1 = document.getElementById("m1"), m2 = document.getElementById("m2");
+  var d1 = document.getElementById("d1"), d2 = document.getElementById("d2"), dtext = document.getElementById("dtext");
+
+  function setFocusable(form, on) {
+    var els = form.querySelectorAll("input, button");
+    for (var i = 0; i < els.length; i++) els[i].tabIndex = on ? 0 : -1;
+  }
+  function wrong(input, msg) {
+    msg.textContent = "Попробуй ещё раз ❤️";
+    msg.classList.add("show");
+    input.classList.remove("bad");
+    void input.offsetWidth;
+    input.classList.add("bad");
+    input.focus();
+  }
+  function clearMsg(input, msg) { input.classList.remove("bad"); msg.classList.remove("show"); }
+  a1.addEventListener("input", function () { clearMsg(a1, m1); });
+  a2.addEventListener("input", function () { clearMsg(a2, m2); });
+
+  function goStep(n) {
+    var two = n === 2;
+    f1.classList.toggle("off", two); f1.classList.toggle("past", two);
+    f2.classList.toggle("off", !two);
+    setFocusable(f1, !two); setFocusable(f2, two);
+    d1.classList.toggle("on", !two); d2.classList.toggle("on", two);
+    dtext.textContent = two ? "Вопрос 2 из 2" : "Вопрос 1 из 2";
+    setTimeout(function () { (two ? a2 : a1).focus(); }, 350);
+  }
+
+  f1.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (okDate(a1.value)) { clearMsg(a1, m1); goStep(2); } else { wrong(a1, m1); }
+  });
+  document.getElementById("back").addEventListener("click", function () { f1.classList.remove("past"); goStep(1); });
+  f2.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (okName(a2.value)) { clearMsg(a2, m2); unlock(); } else { wrong(a2, m2); }
+  });
+
+  function unlock() {
+    site.hidden = false;
+    window.scrollTo(0, 0);
+    gate.classList.add("leaving");
+    document.body.classList.remove("locked");
+    requestAnimationFrame(function () { site.classList.add("open"); });
+    burst(26);
+    setTimeout(function () { gate.hidden = true; }, 950);
+  }
+
+  /* ---------- photo ---------- */
+  var photo = document.getElementById("photo"), portrait = document.getElementById("portrait");
+  function checkPhoto() { if (!photo.complete || photo.naturalWidth === 0) portrait.classList.add("empty"); }
+  photo.addEventListener("error", function () { portrait.classList.add("empty"); });
+  photo.addEventListener("load", function () { portrait.classList.toggle("empty", photo.naturalWidth === 0); });
+  setTimeout(checkPhoto, 1500);
+
+  document.getElementById("loveBtn").addEventListener("click", function () { burst(30); });
+  a1.focus();
+})();
+</script>
+
+</body>
+</html>
